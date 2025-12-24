@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2 class="text-center text-primary">{{ resume.name }}</h2>
+    <p class="text-center text-muted">{{ resume.email }}</p>
+
+    <p class="text-center">
+        {% if resume.gender == 'male' %}
+             Male
+        {% elif resume.gender == 'female' %}
+             Female
+        {% else %}
+            ⚧ Other
+        {% endif %}
+    </p>
+
+    <hr>
+
+    
+    <h4 class="text-success">Education</h4>
+    {% for edu in resume.education %}
+        <div class="mb-2">
+            <strong>{{ edu.course }}</strong><br>
+            {{ edu.institution }}<br>
+            <small>{{ edu.year }}</small>
+        </div>
+    {% endfor %}
+
+    <hr>
+
+    
+    <h4 class="text-success">Skills</h4>
+    <ul class="list-group mb-3">
+        {% for skill in resume.skills %}
+            <li class="list-group-item">{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    
+    <h4 class="text-success">Projects</h4>
+    {% for project in resume.projects %}
+        <p>
+            <strong>{{ project.title }}</strong><br>
+            {{ project.description }}
+        </p>
+    {% endfor %}
+
+    <hr>
+
+    
+    <h4 class="text-success">Hobbies</h4>
+    <ul>
+        {% for hobby in resume.hobbies %}
+            <li>{{ hobby }}</li>
+        {% endfor %}
+    </ul>
+
+    
+    <h4 class="text-success">Languages</h4>
+    <ul>
+        {% for lang in resume.languages %}
+            <li>{{ lang }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+{% endblock %}
